@@ -33,6 +33,13 @@ if (ENABLE_DIAGNOSTIC_PRINT)
 endif ()
 
 # Find dependencies
+find_package(catkin REQUIRED)
+
+if(CATKIN_DEVEL_PREFIX)
+    set(BUILD_TESTING OFF CACHE BOOL "Disable tests in catkin builds" FORCE)
+    set(BUILD_DOC OFF CACHE BOOL "Disable docs in catkin builds" FORCE)
+endif ()
+
 # Eigen3
 find_package(Eigen3 3.2 QUIET REQUIRED NO_MODULE)
 if (ENABLE_MKL)
@@ -76,6 +83,11 @@ endif ()
 # Building Targets
 set(TEASERPP_ROOT ${CMAKE_CURRENT_LIST_DIR})
 add_subdirectory(teaser)
+
+catkin_package(
+    INCLUDE_DIRS teaser/include
+    LIBRARIES teaser_io teaser_registration
+)
 
 include(CTest)
 if (BUILD_TESTING)

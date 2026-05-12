@@ -7,12 +7,10 @@
   <maintainer email="jnshi@mit.edu">Jingnan Shi</maintainer>
   <license>MIT</license>
 
-  <buildtool_depend>cmake</buildtool_depend>
+  <buildtool_depend>catkin</buildtool_depend>
 
   <depend>eigen</depend>
 
   <export>
-    <!-- Specify that this is not really a catkin package-->
-    <build_type>cmake</build_type>
   </export>
 </package>

@@ -1,6 +1,8 @@
 include(GNUInstallDirs)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+set(TEASERPP_INSTALL_INCLUDE_DIR "teaser/include")
+
 include(FetchContent)
 
 FetchContent_Declare(pmc
@@ -37,7 +39,7 @@ target_include_directories(teaser_io
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+        $<INSTALL_INTERFACE:${TEASERPP_INSTALL_INCLUDE_DIR}>
     PRIVATE
         $<BUILD_INTERFACE:${tinyply_SOURCE_DIR}/source>
 )
@@ -62,7 +64,7 @@ target_include_directories(teaser_registration
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+        $<INSTALL_INTERFACE:${TEASERPP_INSTALL_INCLUDE_DIR}>
     PRIVATE
         $<BUILD_INTERFACE:${spectra_SOURCE_DIR}/include>
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
@@ -94,7 +96,7 @@ if (BUILD_TEASER_FPFH)
     target_include_directories(teaser_features PUBLIC
             $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
             $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+            $<INSTALL_INTERFACE:${TEASERPP_INSTALL_INCLUDE_DIR}>)
 
     install(TARGETS teaser_features
         EXPORT teaserpp-export
@@ -128,5 +130,5 @@ if (NOT DEFINED SKBUILD)
       FILE teaserppTargets.cmake
   )
 
-  install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+    install(DIRECTORY include/ DESTINATION ${TEASERPP_INSTALL_INCLUDE_DIR})
 endif ()
