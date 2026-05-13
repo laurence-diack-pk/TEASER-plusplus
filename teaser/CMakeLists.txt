@@ -2,6 +2,9 @@ include(GNUInstallDirs)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(TEASERPP_INSTALL_INCLUDE_DIR "teaser/include")
+if(CATKIN_DEVEL_PREFIX)
+    set(TEASERPP_CATKIN_LIB_DIR "${CATKIN_DEVEL_PREFIX}/lib")
+endif()
 
 include(FetchContent)
 
@@ -35,6 +38,12 @@ endif()
 
 # teaser_io library
 add_library(teaser_io src/ply_io.cc)
+if(TEASERPP_CATKIN_LIB_DIR)
+    set_target_properties(teaser_io PROPERTIES
+        LIBRARY_OUTPUT_DIRECTORY "${TEASERPP_CATKIN_LIB_DIR}"
+        ARCHIVE_OUTPUT_DIRECTORY "${TEASERPP_CATKIN_LIB_DIR}"
+        RUNTIME_OUTPUT_DIRECTORY "${TEASERPP_CATKIN_LIB_DIR}")
+endif()
 target_include_directories(teaser_io
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
@@ -55,6 +64,12 @@ add_library(teaser_registration
         src/registration.cc
         src/graph.cc
 )
+if(TEASERPP_CATKIN_LIB_DIR)
+    set_target_properties(teaser_registration PROPERTIES
+        LIBRARY_OUTPUT_DIRECTORY "${TEASERPP_CATKIN_LIB_DIR}"
+        ARCHIVE_OUTPUT_DIRECTORY "${TEASERPP_CATKIN_LIB_DIR}"
+        RUNTIME_OUTPUT_DIRECTORY "${TEASERPP_CATKIN_LIB_DIR}")
+endif()
 
 target_link_libraries(teaser_registration
         PUBLIC Eigen3::Eigen
@@ -87,6 +102,12 @@ if (BUILD_TEASER_FPFH)
             src/fpfh.cc
             src/matcher.cc
     )
+        if(TEASERPP_CATKIN_LIB_DIR)
+        set_target_properties(teaser_features PROPERTIES
+            LIBRARY_OUTPUT_DIRECTORY "${TEASERPP_CATKIN_LIB_DIR}"
+            ARCHIVE_OUTPUT_DIRECTORY "${TEASERPP_CATKIN_LIB_DIR}"
+            RUNTIME_OUTPUT_DIRECTORY "${TEASERPP_CATKIN_LIB_DIR}")
+        endif ()
     target_link_libraries(teaser_features
             PRIVATE ${PCL_LIBRARIES} Eigen3::Eigen
     )
